@@ -1,7 +1,7 @@
 {
   "name": "publiseo",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Auditor SEO local de publirreportajes de hoy.es con evidencias e informe PDF para el cliente.",
   "type": "module",
   "engines": {

@@ -1,6 +1,6 @@
 # PubliSEO
 
-![Versión](https://img.shields.io/badge/version-1.0.0-c5311e)
+![Versión](https://img.shields.io/badge/version-1.0.1-c5311e)
 ![React](https://img.shields.io/badge/React-19-1c1b18)
 ![Vite](https://img.shields.io/badge/Vite-8-1c1b18)
 ![TypeScript](https://img.shields.io/badge/TypeScript-7-1c1b18)
@@ -206,13 +206,28 @@ PubliSEO usa versionado semántico (`MAJOR.MINOR.PATCH`). La versión vigente es
 
 | Versión | Fecha | Estado | Cambios principales |
 |---|---|---|---|
-| **v1.0.0** | 17/12/2026 | Primera release | Primera versión estable local con Node: identidad PubliSEO, análisis SEO de publirreportajes de `hoy.es`, evidencias visibles con código, `FAQPage` en JSON-LD o microdatos, informe PDF cliente sin recomendaciones y descarga JSON. |
+| **v1.0.1** | 17/12/2026 | Corrección | Cabecera del PDF más compacta y alineada en todas las páginas, con «Auditor SEO de publirreportajes» y la versión a la derecha; email corporativo `ahorrillo@hoy.es`. |
+| v1.0.0 | 17/12/2026 | Primera release | Primera versión estable local con Node: identidad PubliSEO, análisis SEO de publirreportajes de `hoy.es`, evidencias visibles con código, `FAQPage` en JSON-LD o microdatos, informe PDF cliente sin recomendaciones y descarga JSON. |
 
 ### Criterios de versionado
 
 - **MAJOR:** cambios que rompen el uso o el formato del informe/JSON.
 - **MINOR:** nuevas comprobaciones, nuevos campos de evidencia o mejoras funcionales compatibles.
 - **PATCH:** correcciones de texto, estilos, maquetación del PDF o errores sin cambios de formato.
+
+---
+
+## Corrección: v1.0.1
+
+**Fecha:** 17 de diciembre de 2026  
+**Estado:** corrección de maquetación del informe PDF y datos de contacto.
+
+### Cambios
+
+- Cabecera del PDF de la primera página más compacta, con el logo y la marca alineados.
+- Cabecera de las páginas interiores alineada verticalmente con el logo.
+- «Auditor SEO de publirreportajes» y la versión, juntos a la derecha en todas las páginas.
+- Email de autoría actualizado a `ahorrillo@hoy.es` en la interfaz, el PDF y la documentación.
 
 ---
 
@@ -265,6 +280,6 @@ PubliSEO usa versionado semántico (`MAJOR.MINOR.PATCH`). La versión vigente es
 
 ## Autor
 
-**Antonio Horrillo** · [info@antoniohorrillo.com](mailto:info@antoniohorrillo.com)
+**Antonio Horrillo** · [ahorrillo@hoy.es](mailto:ahorrillo@hoy.es)
 
-PubliSEO v1.0.0 · 2026
+PubliSEO v1.0.1 · 2026

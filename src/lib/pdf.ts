@@ -168,41 +168,38 @@ class PdfReport {
     this.doc.line(x + size * 0.59, y + size * 0.59, x + size * 0.79, y + size * 0.79)
   }
 
-  private drawCoverHeader(): void {
-    this.drawLogo(PAGE.marginX, 17.5, 13.5)
-    this.setFont('times', 'bold', 22, COLOR.red)
-    this.doc.text('PubliSEO', PAGE.marginX + 17.5, 17.2, { baseline: 'top' })
-    this.setFont('helvetica', 'normal', 8.4, COLOR.muted)
-    this.doc.text('Auditor SEO de publirreportajes', PAGE.marginX + 17.8, 27.8, { baseline: 'top' })
-    this.setFont('helvetica', 'bold', 7.6, COLOR.muted)
-    this.doc.text(`v${APP_VERSION}`, RIGHT, 19, { baseline: 'top', align: 'right' })
-    this.setDraw(COLOR.line)
-    this.doc.setLineWidth(0.3)
-    this.doc.line(PAGE.marginX, 39, RIGHT, 39)
-  }
+  private drawHeader(cover: boolean): void {
+    const logoSize = cover ? 11.5 : 7.2
+    const logoY = cover ? 15.5 : 7.8
+    const centerY = logoY + logoSize / 2
+    const brandX = PAGE.marginX + logoSize + (cover ? 3.2 : 2.8)
 
-  private drawInnerHeader(): void {
-    this.drawLogo(PAGE.marginX, 7.6, 7.6)
-    this.setFont('times', 'bold', 12.5, COLOR.red)
-    this.doc.text('PubliSEO', PAGE.marginX + 10, 7.4, { baseline: 'top' })
-    this.setFont('helvetica', 'normal', 7, COLOR.muted)
-    this.doc.text('Informe SEO de publirreportaje', PAGE.marginX + 30.5, 9.7, { baseline: 'top' })
-    this.doc.text(`v${APP_VERSION}`, RIGHT, 9.7, { baseline: 'top', align: 'right' })
+    this.drawLogo(PAGE.marginX, logoY, logoSize)
+    this.setFont('times', 'bold', cover ? 18 : 11.5, COLOR.red)
+    this.doc.text('PubliSEO', brandX, centerY, { baseline: 'middle' })
+
+    const version = `v${APP_VERSION}`
+    const versionGap = cover ? 3 : 2.4
+    this.setFont('helvetica', 'bold', cover ? 7.6 : 6.7, COLOR.red)
+    const versionWidth = this.doc.getTextWidth(version)
+    this.doc.text(version, RIGHT, centerY, { baseline: 'middle', align: 'right' })
+    this.setFont('helvetica', 'normal', cover ? 8.2 : 6.7, COLOR.muted)
+    this.doc.text('Auditor SEO de publirreportajes', RIGHT - versionWidth - versionGap, centerY, {
+      baseline: 'middle',
+      align: 'right',
+    })
+
+    const lineY = cover ? 33.5 : 18.3
     this.setDraw(COLOR.line)
-    this.doc.setLineWidth(0.25)
-    this.doc.line(PAGE.marginX, 18.3, RIGHT, 18.3)
+    this.doc.setLineWidth(cover ? 0.3 : 0.25)
+    this.doc.line(PAGE.marginX, lineY, RIGHT, lineY)
   }
 
   private newPage(cover = false): void {
     if (this.pagesStarted > 0) this.doc.addPage()
     this.pagesStarted += 1
-    if (cover) {
-      this.drawCoverHeader()
-      this.y = 47
-    } else {
-      this.drawInnerHeader()
-      this.y = PAGE.innerTop
-    }
+    this.drawHeader(cover)
+    this.y = cover ? 41 : PAGE.innerTop
   }
 
   private ensureSpace(height: number): void {

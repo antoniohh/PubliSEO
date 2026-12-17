@@ -6,11 +6,11 @@ Guía para agentes de IA y colaboradores que trabajen en este repositorio.
 
 **PubliSEO** es una app local para periodistas que audita publirreportajes publicados en `hoy.es` (Méthode Prime) frente a los requisitos SEO del cliente.
 
-- **Versión actual:** `1.0.0` (primera release, 17/12/2026).
+- **Versión actual:** `1.0.1` (corrección de cabecera PDF y email corporativo, 17/12/2026).
 - **Uso:** exclusivamente local con Node.
 - **Stack:** Vite 8 + React 19 + TypeScript 7 + Tailwind CSS 4 + Lucide + jsPDF.
 - **Idioma:** interfaz, textos, documentación y mensajes en español.
-- **Autor:** Antonio Horrillo · `info@antoniohorrillo.com`.
+- **Autor:** Antonio Horrillo · `ahorrillo@hoy.es`.
 
 ## Reglas críticas (no romper)
 
@@ -130,6 +130,6 @@ Las cifras de referencia generan avisos (`warn`), no nuevos requisitos duros.
 - [ ] `/api/fetch` funciona con `npm run dev`.
 - [ ] Evidencias visibles y con código en los cinco requisitos.
 - [ ] PDF cliente se descarga, incluye evidencias/código y no incluye recomendaciones.
-- [ ] Pie de página con autoría (`Antonio Horrillo · info@antoniohorrillo.com`) y versión visibles.
+- [ ] Pie de página con autoría (`Antonio Horrillo · ahorrillo@hoy.es`) y versión visibles.
 - [ ] Sin scroll horizontal en móvil (390 px).
 - [ ] README/AGENTS actualizados si cambia el comportamiento o la versión.
